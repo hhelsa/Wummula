@@ -1,9 +1,0 @@
-[project]
-name = "wummula"
-version = "0.1.0"
-description = "Luganda mental health support chatbot (Sunflower-14B + TF-IDF retrieval)"
-requires-python = ">=3.11"
-
-[tool.pytest.ini_options]
-testpaths = ["tests"]
-addopts = "-q"
