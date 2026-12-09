@@ -38,6 +38,13 @@ class RetrievalSettings:
     top_k: int = 3
     min_similarity: float = 0.15
     max_answer_chars: int = 700
+    context_short_message_words: int = 8
+
+
+@dataclass(frozen=True)
+class GenerationSettings:
+    mode: str = "direct"
+    reply_temperature: float = 0.6
 
 
 @dataclass(frozen=True)
@@ -52,6 +59,7 @@ class Settings:
     sunbird: SunbirdSettings
     retrieval: RetrievalSettings
     crisis: CrisisSettings
+    generation: GenerationSettings = field(default_factory=GenerationSettings)
     max_message_chars: int = 1000
     max_history_messages: int = 8
     request_budget_seconds: float = 50.0
@@ -93,7 +101,9 @@ def load_settings(path: Path | None = None) -> Settings:
             top_k=int(r.get("top_k", 3)),
             min_similarity=float(r.get("min_similarity", 0.15)),
             max_answer_chars=int(r.get("max_answer_chars", 700)),
+            context_short_message_words=int(r.get("context_short_message_words", 8)),
         ),
+        generation=GenerationSettings(**raw.get("generation", {})),
         crisis=CrisisSettings(
             keywords_path=_path(c["keywords_path"]),
             unsafe_output_patterns_path=_path(c["unsafe_output_patterns_path"]),

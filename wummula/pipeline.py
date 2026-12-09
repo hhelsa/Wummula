@@ -71,7 +71,12 @@ class Pipeline:
             settings=settings,
             crisis=CrisisDetector(keywords, classifier),
             retriever=TfidfRetriever.load(settings.retrieval.index_path),
-            generator=Generator(client, settings.retrieval.max_answer_chars),
+            generator=Generator(
+                client,
+                settings.retrieval.max_answer_chars,
+                reply_temperature=settings.generation.reply_temperature,
+                mode=settings.generation.mode,
+            ),
             output_filter=KeywordDetector.from_file(settings.crisis.unsafe_output_patterns_path),
             messages=load_messages(),
             resources=load_resources(),
@@ -116,8 +121,12 @@ class Pipeline:
             return self.crisis_result(risk.source)
 
         # 2. Translate + retrieve.
+        # Short follow-ups ("can they help? how?") need the previous message for topic.
+        query_text = message
+        if prev_user and len(message.split()) < self.settings.retrieval.context_short_message_words:
+            query_text = f"{prev_user}\n{message}"
         try:
-            english = self.generator.translate_to_english(message, deadline=deadline)
+            english = self.generator.translate_to_english(query_text, deadline=deadline)
         except SunbirdError as exc:
             logger.warning("translation failed: %s", type(exc).__name__)
             return ChatResult(reply=_bilingual(self.messages["fallback_error"]), fallback=True, resources=self.resources)

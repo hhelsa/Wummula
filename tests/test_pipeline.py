@@ -78,3 +78,66 @@ def test_follow_up_turn_asks_model_not_to_repeat(make_pipeline):
     assert "Do not repeat" in reply_msgs[-1]["content"]
     assert "Sisobola kuleka mulimu gwange" in reply_msgs[-1]["content"]
     assert kw["temperature"] > 0.3
+
+
+def _spy(client):
+    seen = []
+    orig = client.chat
+    client.chat = lambda messages, **kw: (seen.append(messages), orig(messages, **kw))[1]
+    return seen
+
+
+def test_short_follow_up_uses_previous_message_for_retrieval(make_pipeline):
+    client = FakeClient()
+    seen = _spy(client)
+    pipeline, _ = make_pipeline(client)
+    history = [{"role": "user", "content": "Omugongo gunnuma, omulimu gunkoya"},
+               {"role": "assistant", "content": "Oyinza okulaba omusawo."}]
+    pipeline.respond("Ayinza okunyamba? Atya", history=history)
+    translate_input = next(m[-1]["content"] for m in seen if "Translate" in m[0]["content"])
+    assert "Omugongo gunnuma" in translate_input and "Ayinza okunyamba" in translate_input
+
+
+def test_long_message_is_translated_alone(make_pipeline):
+    client = FakeClient()
+    seen = _spy(client)
+    pipeline, _ = make_pipeline(client)
+    history = [{"role": "user", "content": "Ekirala"}, {"role": "assistant", "content": "Kale."}]
+    msg = "Leero nnyimbye nnyo era mpulira bulungi okusinga eggulo ku mulimu gwange"
+    pipeline.respond(msg, history=history)
+    translate_input = next(m[-1]["content"] for m in seen if "Translate" in m[0]["content"])
+    assert translate_input == msg
+
+
+def test_prompt_asks_to_answer_questions_and_avoid_apology_opener(make_pipeline):
+    client = FakeClient()
+    seen = _spy(client)
+    pipeline, _ = make_pipeline(client)
+    pipeline.respond("Sisobola kwebaka")
+    system = seen[-1][0]["content"]
+    assert "answer THAT question first" in system
+    assert "Do NOT begin with an apology" in system
+
+
+def test_english_then_translate_mode(settings, retriever):
+    from wummula.config import load_messages
+    from wummula.crisis import CrisisDetector, KeywordDetector, LLMRiskClassifier
+    from wummula.generator import Generator
+    from wummula.pipeline import Pipeline
+
+    client = FakeClient(reply="You could rest a little each evening.", translate="I cannot sleep at night")
+    seen = _spy(client)
+    p = Pipeline(settings, CrisisDetector(KeywordDetector([]), LLMRiskClassifier(client)), retriever,
+                 Generator(client, mode="english_then_translate"), KeywordDetector([]), load_messages(), [])
+    p.respond("Sisobola kwebaka")
+    systems = [m[0]["content"] for m in seen]
+    assert "clear, simple English" in systems[2]          # reply written in English
+    assert systems[3].startswith("Translate the user's text from English to")  # then translated
+    assert seen[3][-1]["content"] == "You could rest a little each evening."
+
+
+def test_invalid_generation_mode_rejected():
+    import pytest
+    from wummula.generator import Generator
+    with pytest.raises(ValueError):
+        Generator(FakeClient(), mode="wrong")

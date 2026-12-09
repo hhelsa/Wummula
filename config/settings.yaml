@@ -29,6 +29,17 @@ retrieval:
   top_k: 3
   min_similarity: 0.15     # below this, no forced match: gentle general reply instead
   max_answer_chars: 700    # per retrieved answer sent to Sunflower
+  # Short follow-ups like "ayinza okunyamba? atya" have no topic on their own.
+  # If the latest message has fewer words than this, the previous user message
+  # is included in the retrieval query. Set to 0 to turn off.
+  context_short_message_words: 8
+
+generation:
+  # "direct": Sunflower writes the reply in Luganda (1 call).
+  # "english_then_translate": Sunflower writes in English, then translates to
+  #   Luganda (2 calls, slower). Try both and keep whichever reads more naturally.
+  mode: "direct"
+  reply_temperature: 0.6   # classifier and translation always use 0
 
 crisis:
   keywords_path: "data/crisis_keywords.txt"
