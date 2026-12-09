@@ -64,7 +64,7 @@ def make_pipeline(settings, retriever):
             settings=settings,
             crisis=CrisisDetector(KeywordDetector.from_file(settings.crisis.keywords_path), LLMRiskClassifier(client)),
             retriever=retriever,
-            generator=Generator(client),
+            generator=Generator(client, mode="direct"),
             output_filter=KeywordDetector.from_file(settings.crisis.unsafe_output_patterns_path),
             messages=load_messages(),
             resources=[{"id": "x", "name_lg": "PLACEHOLDER", "name_en": "PLACEHOLDER", "phone": "PLACEHOLDER", "verified": False}],

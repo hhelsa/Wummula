@@ -30,7 +30,7 @@ flowchart TD
 - **No server state.** The browser sends the recent history with each message, and the server stores nothing.
 - **Retrieval interface.** Retrieval sits behind the `Retriever` interface in `wummula/retrieval.py`, so TF-IDF can be swapped for multilingual embeddings later.
 - **The TF-IDF index** is built offline with scikit-learn and saved as JSON in `data/index/`. At runtime it is scored in pure Python, which keeps the Vercel function small. A test checks that the scores match scikit-learn's.
-- **Sunflower calls per message:** 3 for a normal message (classify, translate, reply), 1 when the classifier flags a crisis, and 0 when a keyword matches.
+- **Sunflower calls per message:** 4 for a normal message (classify, translate to English, write reply in English, translate reply to Luganda), 1 when the classifier flags a crisis, and 0 when a keyword matches. Writing in English and then translating read more naturally in testing than writing in Luganda directly; set `generation.mode: "direct"` in `config/settings.yaml` for the faster 3-call version.
 
 ```
 wummula/     config, sunbird_client, crisis, retrieval, generator, pipeline, metrics, api (FastAPI), cli

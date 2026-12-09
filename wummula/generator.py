@@ -91,7 +91,7 @@ class Generator:
         client: SunbirdClient,
         max_answer_chars: int = 700,
         reply_temperature: float = 0.6,
-        mode: str = "direct",
+        mode: str = "english_then_translate",
     ):
         if mode not in MODES:
             raise ValueError(f"generation.mode must be one of {MODES}, got {mode!r}")

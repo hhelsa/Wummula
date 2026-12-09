@@ -141,3 +141,10 @@ def test_invalid_generation_mode_rejected():
     from wummula.generator import Generator
     with pytest.raises(ValueError):
         Generator(FakeClient(), mode="wrong")
+
+
+def test_default_generation_mode_is_english_then_translate():
+    from wummula.config import load_settings
+    from wummula.generator import Generator
+    assert Generator(FakeClient()).mode == "english_then_translate"
+    assert load_settings().generation.mode == "english_then_translate"

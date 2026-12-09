@@ -43,7 +43,7 @@ class RetrievalSettings:
 
 @dataclass(frozen=True)
 class GenerationSettings:
-    mode: str = "direct"
+    mode: str = "english_then_translate"
     reply_temperature: float = 0.6
 
 

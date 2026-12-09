@@ -38,7 +38,7 @@ generation:
   # "direct": Sunflower writes the reply in Luganda (1 call).
   # "english_then_translate": Sunflower writes in English, then translates to
   #   Luganda (2 calls, slower). Try both and keep whichever reads more naturally.
-  mode: "direct"
+  mode: "english_then_translate"
   reply_temperature: 0.6   # classifier and translation always use 0
 
 crisis:
