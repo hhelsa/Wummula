@@ -1,0 +1,49 @@
+# Wummula configuration. Paths are relative to the repository root.
+
+sunbird:
+  # VERIFY these against Sunbird's current docs before relying on them:
+  #   https://docs.sunbird.ai/guides/sunflower-chat
+  #   https://docs.sunbird.ai/guides/rate-limits
+  # As of Dec 2026 the docs (seen via search) say: OpenAI-compatible
+  # POST https://api.sunbird.ai/tasks/chat/completions, Bearer auth,
+  # model "sunflower-14b" (omitting model falls back to sunflower-9b).
+  base_url: "https://api.sunbird.ai"
+  chat_path: "/tasks/chat/completions"
+  model: "sunflower-14b"
+  timeout_seconds: 25        # per HTTP attempt
+  max_retries: 2             # retries on timeout, connection error, 429, 5xx
+  backoff_base_seconds: 1.0  # exponential: 1s, 2s, ... (Retry-After header wins if present)
+  max_backoff_seconds: 8.0
+  temperature: 0.3
+  max_tokens: 400
+
+retrieval:
+  dataset_path: "data/qa_dataset.csv"
+  index_path: "data/index/tfidf_index.json"
+  # Column mapping. Defaults match the CounselChat CSV (nbertagnolli/counsel-chat).
+  columns:
+    id: "questionID"
+    question: ["questionTitle", "questionText"]   # joined with a space
+    answer: "answerText"
+    rank_by: "upvotes"     # when a question has several answers, keep the highest. Set to null to keep the first.
+  top_k: 3
+  min_similarity: 0.15     # below this, no forced match: gentle general reply instead
+  max_answer_chars: 700    # per retrieved answer sent to Sunflower
+
+crisis:
+  keywords_path: "data/crisis_keywords.txt"
+  unsafe_output_patterns_path: "data/unsafe_output_patterns.txt"
+  use_llm_classifier: true
+
+limits:
+  max_message_chars: 1000
+  max_history_messages: 8     # most recent messages sent to the model
+  request_budget_seconds: 50  # whole pipeline; keep below Vercel maxDuration (60s in vercel.json)
+
+api:
+  cors_origins: ["http://localhost:5173", "http://127.0.0.1:5173"]
+
+privacy:
+  # When false (default), user messages and replies are never logged.
+  # Can also be enabled with the environment variable WUMMULA_DEBUG_LOGGING=true.
+  debug_logging: false

@@ -1,0 +1,3 @@
+# FORMAT EXAMPLE ONLY. Do NOT use for reported results. expected_question_id must be a real ID from data/qa_dataset.csv.
+message,expected_question_id
+"Sisobola kwebaka buli kiro",0

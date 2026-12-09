@@ -1,0 +1,17 @@
+# ---------------------------------------------------------------------------
+# STARTER LIST ONLY — patterns that must never appear in a generated reply
+# (methods or instructions related to self-harm/suicide). If a generated reply
+# matches, it is discarded and the crisis response is shown instead.
+# MUST be reviewed and expanded by native Luganda speakers.
+# Same normalisation and format as crisis_keywords.txt.
+# ---------------------------------------------------------------------------
+overdose
+lethal dose
+how to kill
+how to hang
+hang yourself
+cut yourself
+cut your wrists
+obutwa
+omuguwa
+okwetuga

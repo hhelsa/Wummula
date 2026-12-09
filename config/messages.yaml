@@ -1,0 +1,42 @@
+# Fixed Wummula texts. The Luganda here is a DRAFT and MUST be reviewed and
+# corrected by native Luganda speakers (ideally with a mental health
+# professional) before real use.
+
+crisis:
+  lg: >-
+    Nkwebaza nnyo okumbuulira kino. Ebyo by'oyitamu biwulikika nga bizito nnyo,
+    era tolina kubiyitamu wekka. Obulamu bwo bwa muwendo. Nkusaba otuukirire
+    omuntu gw'weesiga kati, oba okubira essimu ku nnamba ez'obuyambi wammanga.
+    Bw'oba oli mu kabi kati kati, genda mu ddwaliro eriri okumpi oba kubira
+    ennamba y'obuyambi obw'amangu.
+  en: >-
+    Thank you for telling me this. What you are going through sounds very heavy,
+    and you don't have to face it alone. Your life matters. Please reach out to
+    someone you trust right now, or call one of the support contacts below.
+    If you are in immediate danger, go to the nearest hospital or call the
+    emergency number.
+
+disclaimer:
+  lg: >-
+    Wummula kya kuyamba kyokka: kino kya AI, si muntu era si musawo. Tekisobola
+    kudda mu kifo ky'omukugu mu by'obulamu bw'obwongo.
+  en: >-
+    Wummula is a support tool: it is an AI, not a person or a health professional.
+    It is not a replacement for a professional.
+
+fallback_error:
+  lg: >-
+    Nsonyiwa, waliwo ekizibu mu kiseera kino era sisobodde kuddamu bulungi.
+    Gezaako nate oluvannyuma katono. Bw'oba weetaaga obuyambi kati, nyiga
+    "Funa obuyambi kati".
+  en: >-
+    Sorry, something went wrong and I couldn't answer properly. Please try again
+    in a little while. If you need help now, tap "Get help now".
+
+fallback_general:
+  lg: >-
+    Nkwebaza okumbuulira. Ndi wano okukuwuliriza. Oyinza okumbuulira ebisingawo
+    ku ekyo ky'owulira oba ekikweraliikiriza?
+  en: >-
+    Thank you for sharing. I'm here to listen. Could you tell me more about how
+    you're feeling or what is worrying you?

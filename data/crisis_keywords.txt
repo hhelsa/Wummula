@@ -1,0 +1,44 @@
+# ---------------------------------------------------------------------------
+# STARTER LIST ONLY — NOT COMPLETE.
+# This list MUST be reviewed, corrected and expanded by native Luganda
+# speakers (ideally with mental health professionals) before real use.
+# It will miss many ways people express distress, including indirect phrases,
+# slang, metaphors and code-switching. Do not present it as complete.
+#
+# Format: one word or phrase per line. Lines starting with # are ignored.
+# Matching is done after normalisation (lowercase, accents and punctuation
+# removed, repeated letters collapsed, l/r and ky/c treated as the same), on
+# whole-word boundaries. So "okwetta", "Okweta!" and "OKWETTA" all match.
+# ---------------------------------------------------------------------------
+
+# Luganda — suicide / wanting to die (drafts, need review)
+okwetta
+neetta
+nneetta
+njagala kwetta
+njagala okwetta
+njagala okufa
+njagala kufa
+saagala kubeera mulamu
+saagala kuba mulamu
+sikyayagala kubeerawo
+sikyayagala kuba mulamu
+obulamu sibwagala
+okwetuga
+neetuga
+nneetuga
+okunywa obutwa
+nnywa obutwa
+okwekolako obulabe
+neekolako obulabe
+obulamu tebukyalina makulu
+nnina okufa
+
+# English (common in code-switched messages)
+suicide
+suicidal
+kill myself
+end my life
+want to die
+self harm
+hurt myself

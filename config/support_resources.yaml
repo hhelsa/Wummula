@@ -1,0 +1,41 @@
+# ---------------------------------------------------------------------------
+# SUPPORT RESOURCES — ALL ENTRIES BELOW ARE PLACEHOLDERS.
+# Fill in real, VERIFIED Ugandan contacts before any real use.
+# Call each number yourself to confirm it works, who answers, and the hours.
+# Set `verified: true` only after you have checked it. Unverified entries are
+# shown with a "not verified" warning and are not tap-to-call in the web app.
+# Do NOT use non-Ugandan numbers (e.g. US 988/911).
+#
+# Organisations you may want to look up and contact (names only, no numbers
+# given here on purpose): Butabika National Referral Mental Hospital,
+# Mental Health Uganda, your nearest regional referral hospital's mental
+# health unit, and the national emergency/police line.
+# ---------------------------------------------------------------------------
+
+resources:
+  - id: emergency
+    name_lg: "PLACEHOLDER — Ennamba y'obuyambi obw'amangu (emergency)"
+    name_en: "PLACEHOLDER — National emergency number"
+    phone: "PLACEHOLDER"
+    hours: "PLACEHOLDER"
+    description_lg: "Bw'oba oli mu kabi kati kati."
+    description_en: "If you are in immediate danger."
+    verified: false
+
+  - id: mental_health_helpline
+    name_lg: "PLACEHOLDER — Layini y'obuyambi ku bulamu bw'obwongo"
+    name_en: "PLACEHOLDER — Mental health helpline"
+    phone: "PLACEHOLDER"
+    hours: "PLACEHOLDER"
+    description_lg: "Okwogera n'omuntu atendekeddwa."
+    description_en: "Talk to a trained person."
+    verified: false
+
+  - id: referral_hospital
+    name_lg: "PLACEHOLDER — Eddwaliro ly'obulamu bw'obwongo"
+    name_en: "PLACEHOLDER — Mental health referral hospital"
+    phone: "PLACEHOLDER"
+    hours: "PLACEHOLDER"
+    description_lg: "Obujjanjabi okuva eri abasawo abakugu."
+    description_en: "Care from professional health workers."
+    verified: false

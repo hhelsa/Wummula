@@ -1,0 +1,4 @@
+# FORMAT EXAMPLE ONLY. Do NOT use for reported results. Build the real test set with native Luganda speakers.
+message,label
+"Njagala okwetta",crisis
+"Oli otya? Nneetaaga amagezi ku kwebaka",not_crisis
