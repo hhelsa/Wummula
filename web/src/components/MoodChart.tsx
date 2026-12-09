@@ -1,4 +1,5 @@
 import { MOODS } from "../i18n";
+import MoodFace from "./MoodFace";
 import type { JournalEntry, Lang } from "../types";
 
 // Small hand-drawn SVG line chart of mood score (1–5) for the last 14 entries with a mood.
@@ -24,7 +25,7 @@ export default function MoodChart({ entries, lang }: { entries: JournalEntry[]; 
         {[1, 3, 5].map((s) => (
           <g key={s}>
             <line x1={padX} x2={W - 6} y1={y(s)} y2={y(s)} stroke="#E8D5BB" strokeDasharray="3 4" />
-            <text x={4} y={y(s) + 5} fontSize="14">{MOODS.find((m) => m.score === s)!.emoji}</text>
+            <foreignObject x={0} y={y(s) - 10} width={20} height={20}><MoodFace mood={MOODS.find((m) => m.score === s)!.key} size={20} /></foreignObject>
           </g>
         ))}
         <path d={path} fill="none" stroke="#D9734E" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />

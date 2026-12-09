@@ -1,12 +1,12 @@
 // UI text. The Luganda strings are DRAFTS and must be reviewed by native speakers.
 import type { Lang, Mood } from "./types";
 
-export const MOODS: { key: Mood; emoji: string; score: number; lg: string; en: string }[] = [
-  { key: "great", emoji: "😄", score: 5, lg: "Bulungi nnyo", en: "Great" },
-  { key: "good", emoji: "🙂", score: 4, lg: "Bulungi", en: "Good" },
-  { key: "okay", emoji: "😐", score: 3, lg: "Si bubi", en: "Okay" },
-  { key: "low", emoji: "😔", score: 2, lg: "Siri bulungi", en: "Low" },
-  { key: "very_low", emoji: "😢", score: 1, lg: "Ndi bubi nnyo", en: "Very low" },
+export const MOODS: { key: Mood; score: number; lg: string; en: string }[] = [
+  { key: "great", score: 5, lg: "Bulungi nnyo", en: "Great" },
+  { key: "good", score: 4, lg: "Bulungi", en: "Good" },
+  { key: "okay", score: 3, lg: "Si bubi", en: "Okay" },
+  { key: "low", score: 2, lg: "Siri bulungi", en: "Low" },
+  { key: "very_low", score: 1, lg: "Ndi bubi nnyo", en: "Very low" },
 ];
 
 export const STARTERS: { lg: string; en: string }[] = [

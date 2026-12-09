@@ -63,3 +63,18 @@ def test_mood_is_passed_on_first_turn(make_pipeline):
     pipeline, _ = make_pipeline(client)
     pipeline.respond("Sisobola kwebaka", mood="low")
     assert "low / down" in seen["last"][-1]["content"]
+
+
+def test_follow_up_turn_asks_model_not_to_repeat(make_pipeline):
+    seen = []
+    client = FakeClient()
+    orig = client.chat
+    client.chat = lambda messages, **kw: (seen.append((messages, kw)), orig(messages, **kw))[1]
+    pipeline, _ = make_pipeline(client)
+    history = [{"role": "user", "content": "Nnina situleesi"}, {"role": "assistant", "content": "Earlier reply"}]
+    pipeline.respond("Sisobola kuleka mulimu gwange", history=history)
+    reply_msgs, kw = seen[-1]
+    assert reply_msgs[-2] == {"role": "assistant", "content": "Earlier reply"}   # history is passed
+    assert "Do not repeat" in reply_msgs[-1]["content"]
+    assert "Sisobola kuleka mulimu gwange" in reply_msgs[-1]["content"]
+    assert kw["temperature"] > 0.3

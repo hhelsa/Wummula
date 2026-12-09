@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ApiError, sendChat } from "../api";
+import { PenIcon } from "../components/Icons";
+import MoodFace from "../components/MoodFace";
 import SupportCard from "../components/SupportCard";
 import TypingIndicator from "../components/TypingIndicator";
 import { MOODS, STARTERS, t } from "../i18n";
@@ -136,8 +138,8 @@ export default function Chat({ lang, mood, onSavedReflection, onNewChat }: Props
 
         {hasReply && !busy && !reflecting && (
           <div className="flex justify-center gap-2 pt-2">
-            <button onClick={() => setReflecting(true)} className="min-h-11 rounded-full bg-sage-soft px-4 text-sm font-bold text-forest">
-              📔 {t("reflect", lang)}
+            <button onClick={() => setReflecting(true)} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-sage-soft px-4 text-sm font-bold text-forest">
+              <PenIcon size={18} /> {t("reflect", lang)}
             </button>
             <button onClick={onNewChat} className="min-h-11 rounded-full px-4 text-sm font-bold text-ink-soft hover:bg-sand">
               {t("newChat", lang)}
@@ -164,9 +166,9 @@ export default function Chat({ lang, mood, onSavedReflection, onNewChat }: Props
                   aria-checked={reflectMood === m.key}
                   aria-label={lang === "lg" ? m.lg : m.en}
                   onClick={() => setReflectMood(m.key)}
-                  className={`h-12 w-12 rounded-full text-2xl ${reflectMood === m.key ? "bg-sand ring-2 ring-terracotta" : ""}`}
+                  className={`flex h-12 w-12 items-center justify-center rounded-full transition ${reflectMood === m.key ? "bg-sand ring-2 ring-terracotta" : "opacity-70 hover:opacity-100"}`}
                 >
-                  {m.emoji}
+                  <MoodFace mood={m.key} size={36} />
                 </button>
               ))}
             </div>

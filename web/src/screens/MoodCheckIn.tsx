@@ -1,3 +1,4 @@
+import MoodFace from "../components/MoodFace";
 import { MOODS, t } from "../i18n";
 import type { Lang, Mood } from "../types";
 
@@ -15,7 +16,7 @@ export default function MoodCheckIn({ lang, onPick }: { lang: Lang; onPick: (m: 
                 onClick={() => onPick(m.key)}
                 className="flex min-h-16 w-full items-center gap-4 rounded-3xl bg-white px-5 text-left shadow-sm transition hover:bg-sand active:scale-[0.99]"
               >
-                <span aria-hidden="true" className="text-3xl">{m.emoji}</span>
+                <MoodFace mood={m.key} size={44} />
                 <span>
                   <span className="block text-lg font-bold">{lang === "lg" ? m.lg : m.en}</span>
                   <span className="block text-sm text-ink-soft">{lang === "lg" ? m.en : m.lg}</span>

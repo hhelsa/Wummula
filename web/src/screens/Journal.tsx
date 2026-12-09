@@ -1,5 +1,7 @@
 import { useState } from "react";
+import { TrashIcon } from "../components/Icons";
 import MoodChart from "../components/MoodChart";
+import MoodFace from "../components/MoodFace";
 import { MOODS, t } from "../i18n";
 import { deleteAllData, loadJournal } from "../storage";
 import type { Lang } from "../types";
@@ -37,7 +39,7 @@ export default function Journal({ lang, onDeleted }: { lang: Lang; onDeleted: ()
             return (
               <li key={e.id} className="rounded-3xl bg-white p-4 shadow-sm">
                 <div className="flex items-center gap-3">
-                  <span aria-hidden="true" className="text-2xl">{m?.emoji ?? "·"}</span>
+                  {m ? <MoodFace mood={m.key} size={36} /> : <span className="h-9 w-9 rounded-full bg-sand" />}
                   <div>
                     <p className="font-bold">{m ? (lang === "lg" ? m.lg : m.en) : t("noMood", lang)}</p>
                     <p className="text-xs text-ink-soft">
@@ -52,8 +54,8 @@ export default function Journal({ lang, onDeleted }: { lang: Lang; onDeleted: ()
         </ul>
       )}
 
-      <button onClick={handleDelete} className="min-h-11 rounded-full border border-terracotta-deep/50 px-5 font-bold text-terracotta-deep hover:bg-terracotta/10">
-        🗑 {t("deleteAll", lang)}
+      <button onClick={handleDelete} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-terracotta-deep/50 px-5 font-bold text-terracotta-deep hover:bg-terracotta/10">
+        <TrashIcon size={18} /> {t("deleteAll", lang)}
       </button>
     </main>
   );

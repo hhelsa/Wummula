@@ -1,5 +1,6 @@
 import { isCallable } from "../api";
 import { t } from "../i18n";
+import { HeartIcon, PhoneIcon } from "./Icons";
 import type { Lang, Resource } from "../types";
 
 interface Props {
@@ -15,7 +16,7 @@ export default function SupportCard({ resources, lang, error }: Props) {
       className="animate-rise rounded-3xl border border-sage/50 bg-sage-soft p-5 text-ink shadow-sm"
     >
       <div className="flex items-start gap-3">
-        <span aria-hidden="true" className="mt-0.5 text-2xl">🤝</span>
+        <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-terracotta-deep"><HeartIcon /></span>
         <div>
           <h3 className="text-lg font-extrabold text-forest">{t("supportTitle", lang)}</h3>
           <p className="mt-1 font-semibold">{t("notAlone", lang)}</p>
@@ -37,9 +38,9 @@ export default function SupportCard({ resources, lang, error }: Props) {
                 {callable ? (
                   <a
                     href={`tel:${r.phone.replace(/\s/g, "")}`}
-                    className="inline-flex min-h-11 items-center rounded-full bg-forest px-5 font-bold text-white"
+                    className="inline-flex min-h-11 items-center gap-2 rounded-full bg-forest px-5 font-bold text-white"
                   >
-                    📞 {t("call", lang)} {r.phone}
+                    <PhoneIcon size={18} /> {t("call", lang)} {r.phone}
                   </a>
                 ) : (
                   <>
