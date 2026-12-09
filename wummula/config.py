@@ -79,7 +79,8 @@ def load_yaml(path: Path) -> dict[str, Any]:
 
 def load_settings(path: Path | None = None) -> Settings:
     load_dotenv(ROOT / ".env")
-    raw = load_yaml(path or CONFIG_DIR / "settings.yaml")
+    path = path or Path(os.environ.get("WUMMULA_SETTINGS") or CONFIG_DIR / "settings.yaml")
+    raw = load_yaml(path)
     r, c = raw["retrieval"], raw["crisis"]
     limits, privacy = raw.get("limits", {}), raw.get("privacy", {})
     debug_env = _env_bool("WUMMULA_DEBUG_LOGGING")

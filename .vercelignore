@@ -1,0 +1,8 @@
+.env
+.venv
+tests
+scripts
+reports
+web/node_modules
+data/qa_dataset.csv
+data/eval

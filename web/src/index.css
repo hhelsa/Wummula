@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Nunito", ui-rounded, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-cream: #fbf5ec;
+  --color-sand: #f3e6d3;
+  --color-sand-deep: #e8d5bb;
+  --color-terracotta: #d9734e;
+  --color-terracotta-deep: #a9502d;
+  --color-sage: #8fae8b;
+  --color-sage-soft: #e3ecdf;
+  --color-forest: #3f5e4a;
+  --color-ink: #3a2e28;
+  --color-ink-soft: #6b5d54;
+}
+
+html, body, #root { height: 100%; }
+body {
+  @apply bg-cream text-ink font-sans antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-rise { animation: rise 260ms ease-out both; }
+
+@keyframes dot {
+  0%, 80%, 100% { opacity: 0.25; transform: translateY(0); }
+  40% { opacity: 1; transform: translateY(-3px); }
+}
+.typing-dot { animation: dot 1.2s infinite ease-in-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+:focus-visible { outline: 3px solid var(--color-terracotta); outline-offset: 2px; }
